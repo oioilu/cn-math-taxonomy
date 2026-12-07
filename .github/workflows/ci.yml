@@ -58,3 +58,24 @@ jobs:
 
       - name: verify 表达式精确求值
         run: python3 tests/test_verify_exact.py
+
+      - name: 诊断引擎与真实数据回归
+        run: node tests/test_engine.js
+
+      - name: 首页题库统计
+        run: node tests/test_home.js
+
+      - name: 盲点页
+        run: node tests/test_blindspots.js
+
+      - name: 孩子档案页
+        run: node tests/test_children.js
+
+      - name: 页面脚本缓存
+        run: node tests/test_pages_script_cache.js
+
+      - name: 报告链接
+        run: node tests/test_report_link.js
+
+      - name: STEM 兼容
+        run: node tests/test_stem_compat.js
