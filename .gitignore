@@ -1,4 +1,5 @@
 node_modules/
+kp-out/
 .DS_Store
 *.log
 claude*.log
@@ -11,5 +12,5 @@ __pycache__/
 PROMPT*.md
 chain.sh
 .cf-token-workers
-
+.wrangler/
 data/_orig/
