@@ -198,6 +198,12 @@ test('CI 与 npm test 覆盖全部 Python 测试', () => {
 });
 
 test('数据仓不含网站源码：不跑浏览器测试，不引用网站目录，tests/ 下没有网站侧测试', () => {
+  // fork 例外：本站点就是从这个仓部署的（vercel.json + index.html 在仓根），
+  // 上游“数据仓不存网站源码”的约定对 fork 不适用，整条跳过。
+  if (fs.existsSync(path.join(ROOT, 'vercel.json'))) {
+    console.log('  skip  fork 自带站点（vercel.json 存在），跳过“数据仓不含网站源码”断言');
+    return;
+  }
   for (const s of runSteps()) assert.doesNotMatch(s.run, /_browser\.js/);
   for (const part of npmParts()) assert.doesNotMatch(part, /_browser\.js/);
   const webPath = /\b(diagnose|assets|english|children|wrongbook|finals|explore|goods|api)\/|\b(sw\.js|index\.html)\b/;

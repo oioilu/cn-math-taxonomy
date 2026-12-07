@@ -202,6 +202,11 @@ def check_package_description(a):
     grab("题目总数", r"([\d,]+)\s*道题", a["questions"])
 
 def main():
+    # fork 已裁剪到高中三科：README 是自写的精简版，没有上游「### 数据规模」11 学科表，
+    # 该检查只对全量库成立，裁剪模式下跳过并在输出里说明。
+    if (ROOT / "data" / "_subset.json").exists():
+        print("已裁剪到高中数学/物理/化学（data/_subset.json），跳过上游 README 数字一致性检查")
+        return 0
     a = compute()
     text = README.read_text(encoding="utf-8")
 

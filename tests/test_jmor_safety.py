@@ -96,12 +96,12 @@ def test_real_new_points_shape():
     by_topic = {}
     for q in questions:
         by_topic.setdefault(q["topicId"], []).append(q)
-    # 只剩高中数学 271 + 物理 177 + 化学 102，每点正好 4 题
+    # 只剩高中数学 271 + 物理 177 + 化学 102；每点至少 4 题（上游会给个别点补 advanced 题）
     assert len(topics) == 550
-    assert len(questions) == len(topics) * 4
+    assert len(questions) >= len(topics) * 4
     for topic in topics:
         group = by_topic.get(topic["id"], [])
-        assert len(group) == 4, (topic["id"], len(group))
+        assert 4 <= len(group) <= 6, (topic["id"], len(group))
         numbers = []
         for q in group:
             assert q["id"].startswith(topic["id"] + "_q"), q["id"]
@@ -111,7 +111,7 @@ def test_real_new_points_shape():
             assert (q.get("prompt") or "").strip(), q["id"]
             assert str(q.get("answer", "")).strip(), q["id"]
             assert (q.get("verify") or "").strip(), q["id"]
-        assert len(set(numbers)) == 4, topic["id"]
+        assert len(set(numbers)) == len(numbers) and len(numbers) >= 4, topic["id"]
     # choice 题：answer 必须是选项 key，且 verify 写的就是正确选项的文本
     choice = [q for q in questions if q.get("type") == "choice"]
     assert len(choice) > 1000
@@ -135,7 +135,7 @@ def test_real_new_points_shape():
     # 课标表整表保留，高中（2017 版）三科条款都在
     std = _data("cn-curriculum-standards.json")
     items = std.get("items", [])
-    assert len(items) == 855
+    assert len(items) >= 855, len(items)   # 上游会随版本映射增补条款，只保证不减少
     for prefix in ("cms-2017:", "cps-hs-2017:", "cks-hs-2017:"):
         assert [it for it in items if str(it.get("id", "")).startswith(prefix)], prefix
     assert all(it.get("verbatim") is False for it in items if str(it.get("id", "")).startswith(("cms-2017:", "cps-hs-2017:", "cks-hs-2017:")))

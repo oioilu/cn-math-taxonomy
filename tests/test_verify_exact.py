@@ -97,7 +97,9 @@ def main():
             checked += 1
         if why:
             bad.append("%s  verify=%r  %s" % (q["id"], q["verify"], why))
-    assert checked > 2500, "数值型 verify 题只有 %d 道，统计口径可能坏了" % checked
+    # 全量库阈值 2500；裁剪到高中三科后按子集标记放宽，避免把“数据变小”误判成口径坏了
+    _min = 500 if os.path.exists(os.path.join(ROOT, "data", "_subset.json")) else 2500
+    assert checked > _min, "数值型 verify 题只有 %d 道，统计口径可能坏了" % checked
     if bad:
         print("以下 %d 道题的 verify 求值与 answer 不能精确相等：" % len(bad))
         for b in bad[:60]:
